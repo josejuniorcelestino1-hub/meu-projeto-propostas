@@ -1,0 +1,340 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Gestao de propostas e contratos</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest/dist/lucide.min.js"></script>
+  </head>
+  <body class="min-h-screen bg-gradient-to-r from-sky-200 via-cyan-400 to-blue-900 text-slate-900">
+    <header class="w-full border-b border-slate-200 bg-white/80 backdrop-blur px-6 py-4 shadow-sm">
+      <div class="max-w-7xl mx-auto flex items-center justify-between gap-4">
+        <div>
+          <h1 class="font-bold text-slate-900 text-xl">Gestao de propostas e contratos</h1>
+          <p class="text-sm text-slate-500">Organize clientes, servicos e cobrancas de forma rapida.</p>
+        </div>
+        <span class="px-3 py-1 rounded-full text-xs font-semibold bg-indigo-100 text-indigo-700">SaaS Pro</span>
+      </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto p-6 grid grid-cols-1 lg:grid-cols-5 gap-6">
+      <div class="lg:col-span-3 space-y-5">
+        <section class="bg-white rounded-3xl p-6 border border-slate-200 shadow-sm">
+          <h2 class="font-semibold text-slate-800 text-lg mb-4">Dados da empresa</h2>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div>
+              <label for="razao" class="text-sm font-medium text-slate-700 block mb-1">Razao social</label>
+              <input id="razao" type="text" placeholder="Ex: Empresa ABC Ltda" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" />
+            </div>
+            <div>
+              <label for="cnpj" class="text-sm font-medium text-slate-700 block mb-1">CNPJ</label>
+              <input id="cnpj" type="text" placeholder="12.345.678/0001-90" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" />
+            </div>
+          </div>
+        </section>
+
+        <section class="bg-white rounded-3xl p-6 border border-slate-200 shadow-sm">
+          <h2 class="font-semibold text-slate-800 text-lg mb-4">Dados do cliente</h2>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div>
+              <label for="nome-cliente" class="text-sm font-medium text-slate-700 block mb-1">Nome completo</label>
+              <input id="nome-cliente" type="text" placeholder="Ex: Joao da Silva" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" />
+            </div>
+            <div>
+              <label for="email-cliente" class="text-sm font-medium text-slate-700 block mb-1">Email</label>
+              <input id="email-cliente" type="email" placeholder="contato@empresa.com" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" />
+            </div>
+            <div>
+              <label for="telefone-cliente" class="text-sm font-medium text-slate-700 block mb-1">Telefone</label>
+              <input id="telefone-cliente" type="tel" placeholder="(00) 00000-0000" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" />
+            </div>
+            <div>
+              <label for="empresa-cliente" class="text-sm font-medium text-slate-700 block mb-1">Empresa do cliente</label>
+              <input id="empresa-cliente" type="text" placeholder="Ex: Cliente XYZ" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" />
+            </div>
+          </div>
+        </section>
+
+        <section class="bg-white rounded-3xl p-6 border border-slate-200 shadow-sm">
+          <h2 class="font-semibold text-slate-800 text-lg mb-4">Informacoes da proposta</h2>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div>
+              <label for="prazo" class="text-sm font-medium text-slate-700 block mb-1">Prazo</label>
+              <input id="prazo" type="date" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" />
+            </div>
+            <div>
+              <label for="status" class="text-sm font-medium text-slate-700 block mb-1">Status</label>
+              <select id="status" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+                <option>Rascunho</option>
+                <option>Em analise</option>
+                <option>Aprovado</option>
+              </select>
+            </div>
+            <div>
+              <label for="validade" class="text-sm font-medium text-slate-700 block mb-1">Validade (dias)</label>
+              <input id="validade" type="number" min="1" value="30" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" />
+            </div>
+          </div>
+          <div class="mt-4">
+            <label for="obs" class="text-sm font-medium text-slate-700 block mb-1">Observacoes</label>
+            <textarea id="obs" rows="3" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 resize-none"></textarea>
+          </div>
+        </section>
+
+        <section class="bg-white rounded-3xl p-6 border border-slate-200 shadow-sm">
+          <div class="flex items-center justify-between gap-3 mb-4">
+            <h2 class="font-semibold text-slate-800 text-lg">Selecionar trabalhos</h2>
+            <button type="button" id="selecionar-todos" class="text-sm font-semibold text-indigo-600 hover:text-indigo-800">Selecionar todos</button>
+          </div>
+          <div id="service-options" class="space-y-3"></div>
+          <button type="button" onclick="addSelectedServices()" class="mt-4 w-full rounded-xl bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-indigo-700">
+            Adicionar trabalhos selecionados
+          </button>
+        </section>
+      </div>
+
+      <aside class="lg:col-span-2 space-y-5">
+        <section class="bg-white rounded-3xl p-6 border border-slate-200 shadow-sm sticky top-6">
+          <h2 class="font-semibold text-slate-800 text-lg mb-4">Resumo da proposta</h2>
+          <div id="service-list" class="space-y-3 mb-4 max-h-64 overflow-y-auto">
+            <p id="empty-services" class="text-slate-400 text-sm text-center py-4 italic">Nenhum trabalho adicionado ainda</p>
+          </div>
+          <div class="border-t border-slate-200 pt-4 space-y-3 text-slate-600">
+            <div class="flex justify-between text-sm"><span>Subtotal</span><span id="subtotal-value" class="font-semibold text-slate-800">R$ 0,00</span></div>
+            <div class="flex justify-between text-sm"><span>Imposto (20%)</span><span id="tax-value" class="font-semibold text-slate-800">R$ 0,00</span></div>
+            <div class="flex justify-between text-sm"><span>Desconto (5%)</span><span id="discount-value" class="font-semibold text-green-600">- R$ 0,00</span></div>
+            <div class="flex justify-between items-center rounded-2xl bg-indigo-50 px-4 py-3 mt-2">
+              <span class="font-bold text-base text-indigo-950">Total</span>
+              <span id="total-value" class="font-bold text-xl text-indigo-950">R$ 0,00</span>
+            </div>
+          </div>
+        </section>
+
+        <section class="bg-white rounded-3xl p-6 border border-slate-200 shadow-sm">
+          <h2 class="font-semibold text-slate-800 text-lg mb-4">Cobrancas</h2>
+          <div class="space-y-4">
+            <div>
+              <label for="forma-pgto" class="text-sm font-medium text-slate-700 block mb-1">Forma de pagamento</label>
+              <select id="forma-pgto" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+                <option value="boleto">Boleto bancario</option>
+                <option value="pix">Transferencia / PIX</option>
+                <option value="cartao">Cartao de credito</option>
+                <option value="parcelado">Parcelado</option>
+              </select>
+            </div>
+            <div>
+              <label for="parcelas" class="text-sm font-medium text-slate-700 block mb-1">Parcelas</label>
+              <select id="parcelas" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+                <option>1x (a vista)</option><option>2x</option><option>3x</option><option>6x</option><option>12x</option>
+              </select>
+            </div>
+          </div>
+        </section>
+
+        <button type="button" onclick="gerarProposta()" class="w-full rounded-3xl bg-indigo-600 py-3 text-base font-bold text-white shadow transition hover:bg-indigo-700">Gerar proposta</button>
+      </aside>
+    </main>
+
+    <div id="modal-aceite" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm items-center justify-center hidden p-4">
+      <div class="bg-white rounded-3xl p-6 max-w-md w-full shadow-xl text-center space-y-4">
+        <h3 class="text-xl font-bold text-slate-800">Pagamento via PIX</h3>
+        <p class="text-sm text-slate-600">Proposta gerada! Para receber o valor, utilize a chave informada:</p>
+        <div class="bg-indigo-50 border border-indigo-100 rounded-2xl p-4">
+          <p id="modal-chave" class="font-mono text-indigo-900 font-bold text-lg break-all"></p>
+          <p class="text-xs text-indigo-500 font-medium uppercase mt-2">Valor a Receber</p>
+          <p id="modal-valor" class="font-mono text-indigo-950 font-bold text-xl"></p>
+        </div>
+        <button type="button" onclick="fecharModal()" class="w-full rounded-xl bg-indigo-600 py-2.5 text-sm font-semibold text-white transition hover:bg-indigo-700">Fechar</button>
+      </div>
+    </div>
+
+    <script>
+      const services = [];
+      const TAX_RATE = 0.2;
+      const DISCOUNT_RATE = 0.05;
+      const availableServices = [
+        { name: 'Consultoria estrategica', price: 250 },
+        { name: 'Desenvolvimento de software', price: 180 },
+        { name: 'Design UI/UX', price: 150 },
+        { name: 'Marketing digital', price: 200 },
+        { name: 'Suporte tecnico', price: 120 },
+        { name: 'Treinamento corporativo', price: 300 },
+      ];
+
+      function formatMoney(value) {
+        return 'R$ ' + value.toFixed(2).replace('.', ',').replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+      }
+
+      function renderServiceOptions() {
+        const container = document.getElementById('service-options');
+        container.innerHTML = availableServices.map((service, index) => `
+          <label class="flex items-center gap-3 rounded-2xl border border-slate-200 px-4 py-3 cursor-pointer hover:bg-slate-50">
+            <input type="checkbox" class="service-checkbox w-4 h-4 accent-indigo-600" data-index="${index}" />
+            <span class="flex-1">
+              <span class="block font-semibold text-slate-800">${service.name}</span>
+              <span class="block text-xs text-slate-500">${formatMoney(service.price)} por unidade</span>
+            </span>
+            <span class="flex items-center gap-2 text-sm text-slate-600">
+              Qtd
+              <input type="number" min="1" step="1" value="1" data-qty="${index}" class="service-qty w-20 border border-slate-300 rounded-lg px-2 py-1.5 text-sm" />
+            </span>
+          </label>
+        `).join('');
+      }
+
+      function addSelectedServices() {
+        const checkboxes = [...document.querySelectorAll('.service-checkbox:checked')];
+        if (checkboxes.length === 0) {
+          alert('Selecione pelo menos um trabalho.');
+          return;
+        }
+
+        checkboxes.forEach((checkbox) => {
+          const index = Number(checkbox.dataset.index);
+          const service = availableServices[index];
+          const qtyInput = document.querySelector(`[data-qty="${index}"]`);
+          const qty = Math.max(1, Math.floor(parseInt(qtyInput.value, 10) || 1));
+          const existing = services.find((item) => item.name === service.name);
+
+          if (existing) {
+            existing.qty += qty;
+          } else {
+            services.push({ id: Date.now() + index, name: service.name, qty, price: service.price });
+          }
+          checkbox.checked = false;
+          qtyInput.value = 1;
+        });
+        renderServices();
+      }
+
+      function getNumericValues() {
+        const subtotal = services.reduce((sum, service) => sum + service.qty * service.price, 0);
+        const tax = subtotal * TAX_RATE;
+        const discount = subtotal * DISCOUNT_RATE;
+        return { subtotal, tax, discount, total: subtotal + tax - discount };
+      }
+
+      function renderServices() {
+        const container = document.getElementById('service-list');
+        const empty = document.getElementById('empty-services');
+        container.innerHTML = '';
+
+        if (services.length === 0) {
+          empty.classList.remove('hidden');
+          container.appendChild(empty);
+        } else {
+          empty.classList.add('hidden');
+          services.forEach((service) => {
+            const row = document.createElement('div');
+            row.className = 'flex items-center justify-between gap-3 rounded-2xl bg-slate-50 px-4 py-3 text-sm border border-slate-100';
+            row.innerHTML = `
+              <div class="flex-1">
+                <div class="font-semibold text-slate-800">${service.name}</div>
+                <div class="text-xs text-slate-500">${service.qty} x ${formatMoney(service.price)} un.</div>
+              </div>
+              <div class="flex items-center gap-3">
+                <span class="font-bold text-slate-800">${formatMoney(service.qty * service.price)}</span>
+                <button type="button" onclick="removeService(${service.id})" class="rounded-full border border-slate-200 p-1.5 text-red-500 transition hover:bg-red-50" aria-label="Remover ${service.name}">
+                  <i data-lucide="x" class="w-4 h-4"></i>
+                </button>
+              </div>`;
+            container.appendChild(row);
+          });
+        }
+
+        if (window.lucide) lucide.createIcons();
+        recalculate();
+      }
+
+      function removeService(id) {
+        const index = services.findIndex((service) => service.id === id);
+        if (index !== -1) {
+          services.splice(index, 1);
+          renderServices();
+        }
+      }
+
+      function recalculate() {
+        const { subtotal, tax, discount, total } = getNumericValues();
+        document.getElementById('subtotal-value').textContent = formatMoney(subtotal);
+        document.getElementById('tax-value').textContent = formatMoney(tax);
+        document.getElementById('discount-value').textContent = '- ' + formatMoney(discount);
+        document.getElementById('total-value').textContent = formatMoney(total);
+      }
+
+      async function gerarProposta() {
+        const nomeCliente = document.getElementById('nome-cliente').value.trim();
+        const emailCliente = document.getElementById('email-cliente').value.trim();
+        if (!nomeCliente || !emailCliente) {
+          alert('Por favor, preencha o Nome e o Email do cliente.');
+          return;
+        }
+        if (services.length === 0) {
+          alert('Selecione pelo menos um trabalho.');
+          return;
+        }
+
+        const { subtotal, tax, discount, total } = getNumericValues();
+        const payload = {
+          razaoSocial: document.getElementById('razao').value,
+          cnpj: document.getElementById('cnpj').value,
+          nomeCliente,
+          emailCliente,
+          telefoneCliente: document.getElementById('telefone-cliente').value,
+          empresaCliente: document.getElementById('empresa-cliente').value,
+          prazo: document.getElementById('prazo').value,
+          status: document.getElementById('status').value,
+          validade: document.getElementById('validade').value,
+          observacoes: document.getElementById('obs').value,
+          chavePix: '4981fd74-3e47-4d8b-970e-c1aefcc52b7c',
+          formaPagamento: document.getElementById('forma-pgto').value,
+          parcelas: document.getElementById('parcelas').value,
+          subtotal,
+          imposto: tax,
+          desconto: discount,
+          total,
+          servicos: services,
+        };
+
+        try {
+          const response = await fetch('http://localhost:3000/api/propostas', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+          });
+          if (!response.ok) throw new Error('Falha ao enviar os dados para o servidor.');
+          if (payload.formaPagamento === 'pix') {
+            document.getElementById('modal-chave').textContent = payload.chavePix;
+            document.getElementById('modal-valor').textContent = formatMoney(total);
+            const modal = document.getElementById('modal-aceite');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+          } else {
+            alert('Proposta gerada e salva no banco de dados com sucesso!');
+          }
+        } catch (error) {
+          console.error(error);
+          alert('Erro ao conectar com o servidor back-end.');
+        }
+      }
+
+      function fecharModal() {
+        const modal = document.getElementById('modal-aceite');
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
+
+      window.addEventListener('DOMContentLoaded', () => {
+        renderServiceOptions();
+        renderServices();
+        document.getElementById('selecionar-todos').addEventListener('click', (event) => {
+          const checkboxes = [...document.querySelectorAll('.service-checkbox')];
+          const shouldSelect = checkboxes.some((checkbox) => !checkbox.checked);
+          checkboxes.forEach((checkbox) => { checkbox.checked = shouldSelect; });
+          event.currentTarget.textContent = shouldSelect ? 'Limpar selecao' : 'Selecionar todos';
+        });
+      });
+    </script>
+  </body>
+</html>

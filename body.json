@@ -1,0 +1,11 @@
+{
+
+"razaoSocial": "Empresa teste",
+"cnpj": "00.000.000/0001-00",
+"nomeCliente": "Cliente Teste",
+"emailCliente": "cliente@teste.com",
+"telefoneCliente": "81 99999-9999",
+"empresaCliente": "Cliente SA",
+"formaPagamento": "PIX"
+
+}
