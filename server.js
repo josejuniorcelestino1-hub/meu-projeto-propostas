@@ -15,6 +15,9 @@ const prisma = new PrismaClient({ adapter });
 app.use(cors());
 app.use(express.json());
 
+app.get('/', (req, res) => {
+  res.json({ status: 'ok', message: 'API de propostas no ar'})
+});
 // Rota para salvar a proposta completa no banco de dados
 app.post('/api/propostas', async (req, res) => {
   try {
