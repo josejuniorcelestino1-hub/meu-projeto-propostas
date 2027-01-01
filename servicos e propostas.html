@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Gestao de propostas e contratos</title>
     <script src="https://cdn.tailwindcss.com"></script>
-    <script src="https://unpkg.com/lucide@latest/dist/lucide.min.js"></script>
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
   </head>
   <body class="min-h-screen bg-gradient-to-r from-sky-200 via-cyan-400 to-blue-900 text-slate-900">
     <header class="w-full border-b border-slate-200 bg-white/80 backdrop-blur px-6 py-4 shadow-sm">
@@ -131,8 +131,8 @@
         </section>
       </div>
 
-      <aside class="lg:col-span-2 space-y-5">
-        <section class="bg-white rounded-3xl p-6 border border-slate-200 shadow-sm sticky top-6">
+      <aside class="lg:col-span-2 space-y-5 lg:sticky lg:top-6 lg:self-start">
+        <section class="bg-white rounded-3xl p-6 border border-slate-200 shadow-sm">
           <h2 class="font-semibold text-slate-800 text-lg mb-4">Resumo da proposta</h2>
           <div id="service-list" class="space-y-3 mb-4 max-h-64 overflow-y-auto">
             <p id="empty-services" class="text-slate-400 text-sm text-center py-4 italic">Nenhum trabalho adicionado ainda</p>
